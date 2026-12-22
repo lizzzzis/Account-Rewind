@@ -1,0 +1,423 @@
+// !$*UTF8*$!
+{
+"archiveVersion" = 1;
+"classes" = {
+};
+"objectVersion" = 56;
+"objects" = {
+"00000000000000000000012C" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"SDKROOT" = "iphoneos";
+"SWIFT_VERSION" = "5.0";
+"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+"TARGETED_DEVICE_FAMILY" = "1";
+"CLANG_ENABLE_MODULES" = "YES";
+"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+"SUPPORTED_PLATFORMS" = "iphonesimulator iphoneos";
+"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+"ENABLE_TESTABILITY" = "YES";
+"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+"DEBUG_INFORMATION_FORMAT" = "dwarf";
+};
+};
+"00000000000000000000012D" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"SDKROOT" = "iphoneos";
+"SWIFT_VERSION" = "5.0";
+"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+"TARGETED_DEVICE_FAMILY" = "1";
+"CLANG_ENABLE_MODULES" = "YES";
+"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+"SUPPORTED_PLATFORMS" = "iphonesimulator iphoneos";
+"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+"ENABLE_TESTABILITY" = "NO";
+"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "";
+"DEBUG_INFORMATION_FORMAT" = "dwarf";
+};
+};
+"00000000000000000000012E" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("00000000000000000000012C","00000000000000000000012D",);
+"defaultConfigurationIsVisible" = 0;
+"defaultConfigurationName" = "Release";
+};
+"0000000000000000000003E8" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Archive.swift";
+"sourceTree" = "<group>";
+};
+"0000000000000000000003F7" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "0000000000000000000003E8";
+};
+"AAAA00000000000000000B01" = { "isa" = "PBXFileReference"; "lastKnownFileType" = "sourcecode.metal"; "path" = "RBWave.metal"; "sourceTree" = "<group>"; };
+"AAAA00000000000000000B02" = { "isa" = "PBXBuildFile"; "fileRef" = "AAAA00000000000000000B01"; };
+"0000000000000000000003E9" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Motion.swift";
+"sourceTree" = "<group>";
+};
+"0000000000000000000003F8" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "0000000000000000000003E9";
+};
+"0000000000000000000003EA" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Store.swift";
+"sourceTree" = "<group>";
+};
+"0000000000000000000003F9" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "0000000000000000000003EA";
+};
+"0000000000000000000003EB" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "Screens.swift";
+"sourceTree" = "<group>";
+};
+"0000000000000000000003FA" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "0000000000000000000003EB";
+};
+"0000000000000000000003EC" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "AccountRewindApp.swift";
+"sourceTree" = "<group>";
+};
+"0000000000000000000003FB" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "0000000000000000000003EC";
+};
+"000000000000000000000406" = {
+"isa" = "PBXGroup";
+"children" = ("0000000000000000000003E8","0000000000000000000003E9","AAAA00000000000000000B01","0000000000000000000003EA","0000000000000000000003EB","0000000000000000000003EC",);
+"path" = "App";
+"sourceTree" = "<group>";
+};
+"000000000000000000000407" = {
+"isa" = "PBXFileReference";
+"explicitFileType" = "wrapper.application";
+"includeInIndex" = 0;
+"path" = "AccountRewind.app";
+"sourceTree" = "BUILT_PRODUCTS_DIR";
+};
+"000000000000000000000408" = {
+"isa" = "PBXSourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ("0000000000000000000003F7","0000000000000000000003F8","AAAA00000000000000000B02","0000000000000000000003F9","0000000000000000000003FA","0000000000000000000003FB",);
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"000000000000000000000409" = {
+"isa" = "PBXFrameworksBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"00000000000000000000040A" = {
+"isa" = "PBXResourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"00000000000000000000012F" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"INFOPLIST_KEY_CFBundleDisplayName" = "Account Rewind";
+"PRODUCT_BUNDLE_IDENTIFIER" = "design.local.AccountRewind";
+"GENERATE_INFOPLIST_FILE" = "YES";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0";
+"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+"INFOPLIST_KEY_UISupportedInterfaceOrientations" = "UIInterfaceOrientationPortrait";
+"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = "YES";
+};
+};
+"000000000000000000000130" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"INFOPLIST_KEY_CFBundleDisplayName" = "Account Rewind";
+"PRODUCT_BUNDLE_IDENTIFIER" = "design.local.AccountRewind";
+"GENERATE_INFOPLIST_FILE" = "YES";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0";
+"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+"INFOPLIST_KEY_UISupportedInterfaceOrientations" = "UIInterfaceOrientationPortrait";
+"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = "YES";
+};
+};
+"000000000000000000000131" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("00000000000000000000012F","000000000000000000000130",);
+"defaultConfigurationIsVisible" = 0;
+"defaultConfigurationName" = "Release";
+};
+"000000000000000000000064" = {
+"isa" = "PBXNativeTarget";
+"buildConfigurationList" = "000000000000000000000131";
+"buildPhases" = ("000000000000000000000408","000000000000000000000409","00000000000000000000040A",);
+"buildRules" = ();
+"dependencies" = ();
+"name" = "AccountRewind";
+"productName" = "AccountRewind";
+"productReference" = "000000000000000000000407";
+"productType" = "com.apple.product-type.application";
+};
+"00000000000000000000044C" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "AccountRewindTests.swift";
+"sourceTree" = "<group>";
+};
+"00000000000000000000045B" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "00000000000000000000044C";
+};
+"00000000000000000000046A" = {
+"isa" = "PBXGroup";
+"children" = ("00000000000000000000044C",);
+"path" = "Tests";
+"sourceTree" = "<group>";
+};
+"00000000000000000000046B" = {
+"isa" = "PBXFileReference";
+"explicitFileType" = "wrapper.cfbundle";
+"includeInIndex" = 0;
+"path" = "AccountRewindTests.xctest";
+"sourceTree" = "BUILT_PRODUCTS_DIR";
+};
+"00000000000000000000046C" = {
+"isa" = "PBXSourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ("00000000000000000000045B",);
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"00000000000000000000046D" = {
+"isa" = "PBXFrameworksBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"00000000000000000000046E" = {
+"isa" = "PBXResourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"00000000000000000000047E" = {
+"isa" = "PBXContainerItemProxy";
+"containerPortal" = "000000000000000000000001";
+"proxyType" = 1;
+"remoteGlobalIDString" = "000000000000000000000064";
+"remoteInfo" = "AccountRewind";
+};
+"00000000000000000000047F" = {
+"isa" = "PBXTargetDependency";
+"target" = "000000000000000000000064";
+"targetProxy" = "00000000000000000000047E";
+};
+"000000000000000000000132" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"INFOPLIST_KEY_CFBundleDisplayName" = "Account Rewind";
+"PRODUCT_BUNDLE_IDENTIFIER" = "design.local.AccountRewindTests";
+"GENERATE_INFOPLIST_FILE" = "YES";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0";
+"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/AccountRewind.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AccountRewind";
+"BUNDLE_LOADER" = "$(TEST_HOST)";
+};
+};
+"000000000000000000000133" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"INFOPLIST_KEY_CFBundleDisplayName" = "Account Rewind";
+"PRODUCT_BUNDLE_IDENTIFIER" = "design.local.AccountRewindTests";
+"GENERATE_INFOPLIST_FILE" = "YES";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0";
+"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/AccountRewind.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AccountRewind";
+"BUNDLE_LOADER" = "$(TEST_HOST)";
+};
+};
+"000000000000000000000134" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("000000000000000000000132","000000000000000000000133",);
+"defaultConfigurationIsVisible" = 0;
+"defaultConfigurationName" = "Release";
+};
+"000000000000000000000065" = {
+"isa" = "PBXNativeTarget";
+"buildConfigurationList" = "000000000000000000000134";
+"buildPhases" = ("00000000000000000000046C","00000000000000000000046D","00000000000000000000046E",);
+"buildRules" = ();
+"dependencies" = ("00000000000000000000047F",);
+"name" = "AccountRewindTests";
+"productName" = "AccountRewindTests";
+"productReference" = "00000000000000000000046B";
+"productType" = "com.apple.product-type.bundle.unit-test";
+};
+"0000000000000000000004B0" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "AccountRewindUITests.swift";
+"sourceTree" = "<group>";
+};
+"0000000000000000000004BF" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "0000000000000000000004B0";
+};
+"0000000000000000000004CE" = {
+"isa" = "PBXGroup";
+"children" = ("0000000000000000000004B0",);
+"path" = "UITests";
+"sourceTree" = "<group>";
+};
+"0000000000000000000004CF" = {
+"isa" = "PBXFileReference";
+"explicitFileType" = "wrapper.cfbundle";
+"includeInIndex" = 0;
+"path" = "AccountRewindUITests.xctest";
+"sourceTree" = "BUILT_PRODUCTS_DIR";
+};
+"0000000000000000000004D0" = {
+"isa" = "PBXSourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ("0000000000000000000004BF",);
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"0000000000000000000004D1" = {
+"isa" = "PBXFrameworksBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"0000000000000000000004D2" = {
+"isa" = "PBXResourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"0000000000000000000004E2" = {
+"isa" = "PBXContainerItemProxy";
+"containerPortal" = "000000000000000000000001";
+"proxyType" = 1;
+"remoteGlobalIDString" = "000000000000000000000064";
+"remoteInfo" = "AccountRewind";
+};
+"0000000000000000000004E3" = {
+"isa" = "PBXTargetDependency";
+"target" = "000000000000000000000064";
+"targetProxy" = "0000000000000000000004E2";
+};
+"000000000000000000000135" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"INFOPLIST_KEY_CFBundleDisplayName" = "Account Rewind";
+"PRODUCT_BUNDLE_IDENTIFIER" = "design.local.AccountRewindUITests";
+"GENERATE_INFOPLIST_FILE" = "YES";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0";
+"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+"TEST_TARGET_NAME" = "AccountRewind";
+};
+};
+"000000000000000000000136" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"PRODUCT_NAME" = "$(TARGET_NAME)";
+"INFOPLIST_KEY_CFBundleDisplayName" = "Account Rewind";
+"PRODUCT_BUNDLE_IDENTIFIER" = "design.local.AccountRewindUITests";
+"GENERATE_INFOPLIST_FILE" = "YES";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0";
+"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+"TEST_TARGET_NAME" = "AccountRewind";
+};
+};
+"000000000000000000000137" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("000000000000000000000135","000000000000000000000136",);
+"defaultConfigurationIsVisible" = 0;
+"defaultConfigurationName" = "Release";
+};
+"000000000000000000000066" = {
+"isa" = "PBXNativeTarget";
+"buildConfigurationList" = "000000000000000000000137";
+"buildPhases" = ("0000000000000000000004D0","0000000000000000000004D1","0000000000000000000004D2",);
+"buildRules" = ();
+"dependencies" = ("0000000000000000000004E3",);
+"name" = "AccountRewindUITests";
+"productName" = "AccountRewindUITests";
+"productReference" = "0000000000000000000004CF";
+"productType" = "com.apple.product-type.bundle.ui-testing";
+};
+"000000000000000000000004" = {
+"isa" = "PBXGroup";
+"name" = "Products";
+"children" = ("000000000000000000000407","00000000000000000000046B","0000000000000000000004CF",);
+"sourceTree" = "<group>";
+};
+"000000000000000000000003" = {
+"isa" = "PBXGroup";
+"children" = ("000000000000000000000406","00000000000000000000046A","0000000000000000000004CE","000000000000000000000004",);
+"sourceTree" = "<group>";
+};
+"000000000000000000000001" = {
+"isa" = "PBXProject";
+"attributes" = {
+"BuildIndependentTargetsInParallel" = "YES";
+"LastUpgradeCheck" = "2700";
+"TargetAttributes" = {
+"000000000000000000000064" = {
+"CreatedOnToolsVersion" = "27.2";
+};
+"000000000000000000000065" = {
+"CreatedOnToolsVersion" = "27.2";
+"TestTargetID" = "000000000000000000000064";
+};
+"000000000000000000000066" = {
+"CreatedOnToolsVersion" = "27.2";
+"TestTargetID" = "000000000000000000000064";
+};
+};
+};
+"buildConfigurationList" = "00000000000000000000012E";
+"compatibilityVersion" = "Xcode 14.0";
+"developmentRegion" = "en";
+"hasScannedForEncodings" = 0;
+"knownRegions" = ("en","Base",);
+"mainGroup" = "000000000000000000000003";
+"productRefGroup" = "000000000000000000000004";
+"projectDirPath" = "";
+"projectRoot" = "";
+"targets" = ("000000000000000000000064","000000000000000000000065","000000000000000000000066",);
+};
+};
+"rootObject" = "000000000000000000000001";
+}

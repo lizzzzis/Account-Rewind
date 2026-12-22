@@ -3,7 +3,7 @@ import SwiftUI
 @available(iOS 17, *)
 @MainActor final class RBStore: ObservableObject {
     enum Page {case inbox, timeline, done}
-    enum Sheet:String,Identifiable { case login, confirm, scenarios, info, sent
+    enum Sheet:String,Identifiable { case login, confirm, scenarios, info, sent, profileDetails
         var id:String { rawValue }
     }
     @Published var account = RBAccount()
@@ -268,18 +268,23 @@ import SwiftUI
         guard checked, sheet == .login else { return }
         await hit("inspect",6.12) { inspect() }
         // Only recording mode drives the controls. Both routes use the same actions.
-        await hit("groups",9.10) { withAnimation(motion) {toggle(.chats)} }
         guard current(), page == .timeline, sheet == nil else { return }
-        await hit("sent",10.18) { sheet = .sent }
+        await hit("profile-details",8.34) { sheet = .profileDetails }
+        guard current(), sheet == .profileDetails else { return }
+        await hit("close-profile",10.88) { sheet = nil }
+        guard current(), page == .timeline, sheet == nil else { return }
+        await hit("groups",11.86) { withAnimation(motion) {toggle(.chats)} }
+        guard current(), page == .timeline, sheet == nil else { return }
+        await hit("sent",12.66) { sheet = .sent }
         guard current(), sheet == .sent else { return }
-        await hit("close-sent",12.43) { sheet = nil }
-        await hit("remove-sent",13.46) { withAnimation(motion) {toggleMessages()} }
+        await hit("close-sent",14.76) { sheet = nil }
+        await hit("remove-sent",15.71) { withAnimation(motion) {toggleMessages()} }
         guard current(), selected.contains(.chats), removeSent, sheet == nil else {return}
-        await hit("choose",14.62) { propose() }
+        await hit("choose",16.61) { propose() }
         guard current(), sheet == .confirm else { return }
-        await hit("apply",17.08) { apply() }
+        await hit("apply",18.65) { apply() }
         guard current(), page == .done else {return}
-        await hit("done",21.97) {withAnimation(motion){ page = .inbox }}
+        await hit("done",22.18) {withAnimation(motion){ page = .inbox }}
     }
     func replay() async {
         guard sheet == nil, page == .inbox, !showingIncident else { return }

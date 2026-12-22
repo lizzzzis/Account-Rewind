@@ -18,6 +18,10 @@ Fictional contacts, messages and account states. The people depicted have no con
 | dog.jpg | [Unsplash image](https://images.unsplash.com/photo-1552053831-71594a27632d) |
 | coffee.jpg | [Unsplash image](https://images.unsplash.com/photo-1495474472287-4d71bcdd2085) |
 
+## Profile artwork
+
+The green “Free Money!” avatar was supplied by the concept designer for the fictional profile. It is embedded in Motion.swift.
+
 ## Interface references
 
 This independent concept uses the public [Telegram-iOS client](https://github.com/TelegramMessenger/Telegram-iOS/tree/4334a025cfdfcbf10ed5d98d5f07914797e7c19f) as a visual reference. The login prompt follows the native inline login review in ChatListNoticeItem. The account model, review flow, completion screen and Metal refraction are local demo implementations.

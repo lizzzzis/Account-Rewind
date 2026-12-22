@@ -172,16 +172,20 @@ let moves: [Lens] = [
     Lens(0,504), Lens(0.38,504),
     Lens(1.30,630,-27), Lens(3.90,630,-27),
     Lens(4.85,794,314), Lens(6.48,794,314),
-    // Reveal the full screen as the sheet leaves and hold for 1.20 s
-    // before framing the lower actions for the first selection.
-    Lens(7.08,504,0), Lens(8.28,504,0),
-    Lens(9.10,710,216), Lens(10.72,710,216),
-    Lens(11.25,806,336), Lens(12.95,806,336),
-    Lens(13.45,712,220), Lens(15.10,712,220),
-    Lens(15.88,845,382), Lens(17.65,845,382),
-    Lens(18.25,518,0), Lens(19.13,518,0),
-    Lens(20.27,524,0), Lens(21.05,524,0),
-    Lens(21.96,510,0), Lens(22.7,510,0), Lens(23.62,504), Lens(duration,504)
+    // Reveal the full screen as the sheet leaves and hold for 1.07 s
+    // before framing the disclosure arrow.
+    Lens(7.08,504), Lens(8.15,504),
+    // Keep the entire row in view before moving down with the profile sheet.
+    Lens(8.76,660,-148), Lens(8.92,660,-148),
+    Lens(9.78,805,333), Lens(11.43,805,333),
+    // Check both optional actions on the compact overview.
+    Lens(12.02,675,137), Lens(13.20,675,137),
+    Lens(13.84,806,336), Lens(15.31,806,336),
+    Lens(15.87,695,200), Lens(17.16,695,200),
+    Lens(17.86,845,382), Lens(19.22,845,382),
+    Lens(19.81,518), Lens(20.64,518),
+    Lens(21.33,524), Lens(21.75,524),
+    Lens(22.54,510), Lens(22.88,510), Lens(23.65,504), Lens(duration,504)
 ]
 let normal = light ? day : night
 func shot(_ t:Double) -> CIImage {
@@ -202,7 +206,7 @@ func shot(_ t:Double) -> CIImage {
     let width = a.width + (b.width-a.width)*f
     let y = a.y + (b.y-a.y)*f
     // Perspective reacts only to buttons, never to the list or to scrolling.
-    let hits = [6.57,12.88,15.07,17.53,22.42]
+    let hits = [6.57,11.36,15.24,17.09,19.13,22.66]
     var pitch = 0.0
     for hit in hits {
         pitch += 0.042*smooth((t-hit+0.12)/0.17)*(1-smooth((t-hit-0.05)/0.27))

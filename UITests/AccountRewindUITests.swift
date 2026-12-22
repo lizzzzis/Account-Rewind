@@ -36,7 +36,19 @@ final class AccountRewindUITests: XCTestCase {
     func testRewindResult() {
         a.launchArguments = ["-preview","-appearance","light", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         a.launch()
-        XCTAssertTrue(a.staticTexts["Iris FreeMoney"].waitForExistence(timeout:5))
+        let selection = a.buttons["selection-0"]
+        XCTAssertTrue(selection.waitForExistence(timeout:6))
+        XCTAssertEqual(selection.value as? String, "Selected")
+        tap("profile-details")
+        tap("close-profile")
+        XCTAssertEqual(selection.value as? String, "Selected")
+        tap("selection-0")
+        XCTAssertFalse(a.buttons["close-profile"].exists)
+        XCTAssertEqual(selection.value as? String, "Not selected")
+        tap("profile-details")
+        tap("close-profile")
+        XCTAssertEqual(selection.value as? String, "Not selected")
+        tap("selection-0")
         tap("choose")
         XCTAssertTrue(a.staticTexts["Apply Selected Changes?"].waitForExistence(timeout:5))
         tap("apply")

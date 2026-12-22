@@ -2,9 +2,9 @@
 
 Someone signs in to Iris’s account, changes her profile, joins two groups and sends the same link to three friends. Iris ends the session. **Account Rewind** shows what that session changed and lets her choose what to undo.
 
-| End the session | Review changes | Check recipients | See the result |
-|:---:|:---:|:---:|:---:|
-| ![New login notice in Chats](Preview/login.jpg) | ![Account changes attributed to a Windows session](Preview/overview.jpg) | ![Three messages and their recipients](Preview/sent.jpg) | ![Summary of the changes Iris applied](Preview/result.jpg) |
+| End the session | Review changes | Compare profiles | Check recipients | See the result |
+|:---:|:---:|:---:|:---:|:---:|
+| ![New login notice](Preview/login.jpg) | ![Account Rewind after ending a Windows session](Preview/overview.jpg) | ![Current profile and profile before login](Preview/profile.jpg) | ![Messages sent to three people](Preview/sent.jpg) | ![Changes applied](Preview/result.jpg) |
 
 **Watch the 24-second demo** · [Light mode](https://github.com/lizzzzis/Account-Rewind/blob/main/Demo/Account-Rewind-Light.mp4) · [Dark mode](https://github.com/lizzzzis/Account-Rewind/blob/main/Demo/Account-Rewind-Dark.mp4)
 
@@ -16,9 +16,10 @@ Open **AccountRewind.xcodeproj** in Xcode. Select the **AccountRewind** scheme a
 
 1. Watch the two group joins and three matching outgoing previews in Chats. Tap **No, it’s not me!** in the login notice to end the simulated Windows session.
 2. Choose **Review Account Changes** to see changes attributed to that session. The profile, folders and archive are selected by default. Tap the info button to see the limits.
-3. **Leave 2 Groups** and **Delete 3 Messages** are independent opt-ins. Tap the message row to inspect the recipients, then tap **Done**. Select the circle at the right to remove the sent messages from both copies in this demo.
-4. Choose **Review Changes**. **Cancel** returns to the same selection. **Apply Changes** commits the reviewed set once. The result shows just the actions performed. Deleted chats and files cannot be recovered.
-5. Use **Back to Chats** to check the inbox. Under **Edit** you can replay the incident, switch appearance (System, Light, Dark) or try alternative demo scenarios. If you choose **Later** after sign-out, the notice in Chats opens the review again.
+3. Tap the arrow beside **Restore Profile** to compare the current name, photo, bio and phone number visibility with the profile before login. **Done** closes the comparison and keeps your selection. Use the checkmark to include or exclude the profile.
+4. **Leave 2 Groups** and **Delete 3 Messages** are independent opt-ins. Tap the message row to inspect the recipients, then tap **Done**. Select the circle at the right to remove the sent messages from both copies in this demo.
+5. Choose **Review Changes**. **Cancel** returns to the same selection. **Apply Changes** commits the reviewed set once. The result shows just the actions performed. Deleted chats and files cannot be recovered.
+6. Use **Back to Chats** to check the inbox. Under **Edit** you can replay the incident, switch appearance (System, Light, Dark) or try alternative demo scenarios. If you choose **Later** after sign-out, the notice in Chats opens the review again.
 
 ## Implementation
 
@@ -29,7 +30,9 @@ Open **AccountRewind.xcodeproj** in Xcode. Select the **AccountRewind** scheme a
 
 ## Record a demo
 
-Each video shows a continuous recording of the app running on an iPhone 17 Pro simulator. Demo mode calls the same actions as the interactive controls. The app renders the tap feedback and the wave. The presentation script draws the phone, background and camera moves. It uses 24 seconds of the original recording without cuts or playback speed changes.
+The two 24-second demos use the original opening through the tap on **Review Account Changes** (about 6.7 seconds). The rest comes from a new recording of the app on an iPhone 17 Pro simulator. Both recordings play at their original speed.
+
+The recording script captures a full run in one take. Demo mode calls the same actions as the interactive controls, including opening the profile comparison and the sent message list. The app renders the taps and the wave. The presentation script draws the phone, background and camera moves.
 
 Run `zsh Presentation/Record.command both` from the project directory for both themes. Replace `both` with `light` or `dark` for one theme. The script creates a temporary simulator, saves the recordings and square 60 fps videos under Movies, then deletes that simulator. Capture timing may vary slightly.
 

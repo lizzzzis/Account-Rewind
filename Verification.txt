@@ -1,14 +1,14 @@
 Account Rewind    iPhone 17 Pro    iOS Simulator 27.2    Xcode 27.2
 Build configurations verified for Simulator    Debug and Release
-Test Case '-[AccountRewindTests.AccountRewindTests testAccountAndSessionChecks]' passed (0.003 seconds).
+Test Case '-[AccountRewindTests.AccountRewindTests testAccountAndSessionChecks]' passed (0.005 seconds).
 Test Case '-[AccountRewindTests.AccountRewindTests testCancelKeepsChoicesAndInvalidatesPlan]' passed (0.001 seconds).
 Test Case '-[AccountRewindTests.AccountRewindTests testDefaultScope]' passed (0.001 seconds).
 Test Case '-[AccountRewindTests.AccountRewindTests testFrozenComparisonAndFullCommit]' passed (0.001 seconds).
-Test Case '-[AccountRewindTests.AccountRewindTests testInterruptedWrite]' passed (0.000 seconds).
-Test Case '-[AccountRewindTests.AccountRewindTests testMessagesOnly]' passed (0.000 seconds).
-Test Case '-[AccountRewindTests.AccountRewindTests testStagedEventsAreIdempotentAndStopAtSignOut]' passed (0.000 seconds).
+Test Case '-[AccountRewindTests.AccountRewindTests testInterruptedWrite]' passed (0.001 seconds).
+Test Case '-[AccountRewindTests.AccountRewindTests testMessagesOnly]' passed (0.001 seconds).
+Test Case '-[AccountRewindTests.AccountRewindTests testStagedEventsAreIdempotentAndStopAtSignOut]' passed (0.001 seconds).
 Test Case '-[AccountRewindTests.AccountRewindTests testStaleProposalAndUnrelatedEdit]' passed (0.000 seconds).
-Test Case '-[AccountRewindUITests.AccountRewindUITests testRewindResult]' passed (17.131 seconds).
-Test Case '-[AccountRewindUITests.AccountRewindUITests testSessionAndAllChanges]' passed (39.339 seconds).
+Test Case '-[AccountRewindUITests.AccountRewindUITests testRewindResult]' passed (31.197 seconds).
+Test Case '-[AccountRewindUITests.AccountRewindUITests testSessionAndAllChanges]' passed (39.995 seconds).
 
 ** TEST SUCCEEDED **

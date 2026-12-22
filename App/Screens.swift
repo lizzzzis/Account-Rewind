@@ -50,11 +50,12 @@ struct RBRoot: View {
                 case .scenarios: scenarios
                 case .info: info
                 case .sent: sentActivity
+                case .profileDetails: profileReport
                 }
             }.tint(accent)
             .presentationDragIndicator(sheet == .confirm ? .hidden : .visible)
             .interactiveDismissDisabled(sheet == .confirm)
-            .presentationBackground(colors == .dark ? Color(white:0.15) : Color(uiColor:sheet == .confirm ? .systemBackground : .systemGroupedBackground))
+            .presentationBackground(colors == .dark ? Color(white:0.15) : Color(uiColor:(sheet == .confirm || sheet == .profileDetails) ? .systemBackground : .systemGroupedBackground))
         }
         .alert("Account Rewind",isPresented:Binding(get:{s.failure != nil},set:{ if !$0 { s.failure = nil } })) {
             Button("OK") { s.failure = nil }
@@ -62,7 +63,7 @@ struct RBRoot: View {
         .task {
             let args = ProcessInfo.processInfo.arguments
             if args.contains("-chats") { return }
-            let inspection = ["-preview","-notice","-ended","-chosen","-info","-sent","-review","-confirmation"]
+            let inspection = ["-profile-details","-preview","-notice","-ended","-chosen","-info","-sent","-review","-confirmation"]
             if !args.contains(where:inspection.contains) {
                 await s.begin(movie,mode:initial)
                 return
@@ -87,6 +88,7 @@ struct RBRoot: View {
             try? await Task.sleep(for:.milliseconds(420))
             if args.contains("-info") { s.sheet = .info }
             if args.contains("-sent") { s.sheet = .sent }
+            if args.contains("-profile-details") { s.sheet = .profileDetails }
             if args.contains("-review") || args.contains("-confirmation") { s.propose() }
         }
         .task {
@@ -220,23 +222,6 @@ struct RBRoot: View {
         main(title,"choose"){ s.propose() }.disabled(s.selected.isEmpty && !s.removeSent)
             .padding(.horizontal,16).padding(.top,13).padding(.bottom,8)
     }
-    private func profileCell(_ v:RBProfile, current:Bool) ->some View {
-        HStack(alignment:.center,spacing:13) {
-            RBFace(name:v.photo,diameter:62)
-                .overlay(Circle().strokeBorder(.white.opacity(0.13),lineWidth:1))
-            VStack(alignment:.leading,spacing:3){
-                HStack(alignment:.firstTextBaseline,spacing:6) {
-                    Text(v.name).font(.system(size:18,weight:.semibold)).lineLimit(1)
-                    Spacer(minLength:0)
-                    Text(current ? "Now" : "Before Login")
-                        .foregroundStyle(current ? secondaryInk : pc)
-                        .font(.system(size:13,weight:.medium))
-                }
-                Text(v.bio).font(.subheadline).foregroundStyle(.secondary)
-                visibility(v).padding(.top,4)
-            }
-        }.frame(minHeight:93)
-    }
     // The light archive icon has a solid lid and an open handle, with no arrow.
     private struct RewindArchive: View {
         var body: some View {
@@ -315,20 +300,115 @@ struct RBRoot: View {
             }.buttonStyle(RBPlainPress()).accessibilityLabel(title).accessibilityIdentifier(key).accessibilityValue(active ? "Selected" : "Not selected")
         }.padding(.horizontal,16)
     }
-    private var profileChange:some View {
-        VStack(spacing:0) {
-            option(.identity,"Restore Profile","identity",Color(red:1.0,green:0.27,blue:0.23),height:53)
-            Divider().padding(.leading,59)
-            VStack(spacing:0) {
-                profileCell(old,current:true)
-                HStack(spacing:13) {
-                    Image(systemName:"arrow.down").font(.system(size:16,weight:.semibold)).foregroundStyle(Color(uiColor:.tertiaryLabel)).frame(width:62,height:14)
-                    Rectangle().fill(Color(uiColor:.separator)).frame(height:1/3)
+    private var profileChange: some View {
+        HStack(spacing:0) {
+            RWAsset.square("identity",30,Color(red:1.0,green:0.27,blue:0.23)).padding(.trailing,13)
+            VStack(alignment:.leading,spacing:2) {
+                HStack(spacing:4) {
+                    Text("Restore Profile").font(.body).lineLimit(1)
+                    // Give the disclosure its own 44 pt hit area. It only inspects the change.
+                    RWAsset.draw("forward",17,ink.opacity(0.32))
+                        .frame(width:9)
+                        .rbTouch(s.marked == "profile-details",x:0.5,compact:true)
+                        .overlay {
+                            Button {s.sheet = .profileDetails} label:{
+                                Color.clear.frame(width:44,height:44).contentShape(Rectangle())
+                            }.buttonStyle(.plain)
+                             .accessibilityLabel("View profile changes")
+                             .accessibilityIdentifier("profile-details")
+                        }
                 }
-                profileCell(restored,current:false)
-            }.padding(.horizontal,16).padding(.top,3).padding(.bottom,5)
-                .contentShape(Rectangle()).onTapGesture { flipProfile() }
-        }.rbCard()
+                Text("Name, photo, bio, privacy").font(.subheadline)
+                    .foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.85)
+            }
+            Spacer(minLength:4)
+            faces([old.photo,restored.photo])
+            Button {withAnimation(s.motion){flipProfile()}} label:{
+                check(profileOn,color:accent)
+                    .frame(width:44,height:67,alignment:.trailing).contentShape(Rectangle())
+            }.buttonStyle(RBPlainPress())
+                .accessibilityLabel("Restore Profile").accessibilityIdentifier("selection-0")
+                .accessibilityValue(profileOn ? "Selected" : "Not selected")
+        }.padding(.horizontal,16).rbCard()
+    }
+
+    private var profileSky: some View {
+        let dark = colors == .dark
+        let shades = dark ? [0.255,0.205,0.168] : [0.981,0.946,0.915]
+        return ZStack {
+            LinearGradient(colors:shades.map {Color(white:$0)},startPoint:.topLeading,endPoint:.bottomTrailing)
+            RadialGradient(colors:[.white.opacity(dark ? 0.05 : 0.50),.clear],center:.init(x:0.68,y:0.24),startRadius:1,endRadius:150)
+            GeometryReader { proxy in
+                let marks: [(CGFloat,CGFloat,CGFloat)] = [
+                    (0.05,0.12,19),(0.135,0.245,14),(0.45,0.09,15),(0.53,0.21,21),
+                    (0.934,0.16,19),(0.035,0.366,24),(0.412,0.32,16),(0.606,0.40,13),
+                    (0.95,0.45,17),(0.112,0.55,14),(0.412,0.539,19),(0.561,0.59,14),
+                    (0.88,0.55,14),(0.02,0.74,16),(0.498,0.8,24),(0.98,0.70,13),
+                    (0.065,0.942,22),(0.376,0.985,16),(0.612,0.95,14),(0.948,0.92,23)
+                ]
+                ForEach(marks.indices,id:\.self) { i in
+                    let p = marks[i]
+                    RWAsset.draw("plane",p.2,Color(white:dark ? 0.94 : 0.15).opacity(dark ? 0.10 : 0.108))
+                        .position(x:proxy.size.width*p.0,y:proxy.size.height*p.1)
+                }
+            }
+        }.clipped().accessibilityHidden(true)
+    }
+    private func profileColumn(_ value:RBProfile, current:Bool) -> some View {
+        let dark = colors == .dark
+        let gray=Color(white:dark ? 0.80 : 0.335)
+        return VStack(spacing:0) {
+            Text(current ? "Now" : "Before Login")
+                .font(.system(size:14,weight:.medium)).foregroundStyle(gray)
+            RBFace(name:value.photo,diameter:88)
+                .overlay(Circle().strokeBorder(.black.opacity(0.055),lineWidth:0.66))
+                .padding(.top,11)
+            Text(value.name).font(.system(size:19,weight:.semibold))
+                .foregroundStyle(Color(white:dark ? 1 : 0.08)).padding(.top,11)
+            Text(value.bio).font(.system(size:13.5)).foregroundStyle(gray)
+                .padding(.top,4)
+            HStack(spacing:5) {
+                Image(systemName:value.numberVisible ? "eye.fill":"eye.slash.fill")
+                    .font(.system(size:12.5,weight:.semibold))
+                    .frame(width:16,height:16)
+                Text(value.numberVisible ? "Public number" : "Hidden number")
+                    .font(.system(size:12.5,weight:.medium))
+            }.foregroundStyle(Color(white:dark ? 0.97 : 0.245)).padding(.horizontal,11)
+                .frame(height:28).background(.white.opacity(dark ? 0.12 : 0.72),in:Capsule())
+                .padding(.top,12)
+        }.lineLimit(1).minimumScaleFactor(0.8)
+            .frame(maxWidth:.infinity)
+            .accessibilityElement(children:.combine)
+    }
+    private var profileReport:some View {
+        VStack(spacing:0) {
+            ScrollView {
+                VStack(spacing:0) {
+                    HStack(alignment:.top,spacing:10) {
+                        profileColumn(old,current:true)
+                        profileColumn(restored,current:false)
+                    }
+                    .overlay(alignment:.top) {
+                        Image(systemName:"chevron.right")
+                            .font(.system(size:23,weight:.semibold))
+                            .foregroundStyle(Color(white:colors == .dark ? 0.72 : 0.52))
+                            .frame(width:30,height:88).padding(.top,28)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(.horizontal,9).padding(.top,32).padding(.bottom,24)
+                    .background(profileSky)
+                    Text("Restore Profile").font(.title2.bold()).padding(.top,23)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Your name, photo and bio will be restored. Your number will be hidden again")
+                        .font(.body).foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center).lineSpacing(1.5)
+                        .padding(.horizontal,22).padding(.top,8).padding(.bottom,6)
+                        .fixedSize(horizontal:false,vertical:true)
+                }
+            }.scrollBounceBehavior(.basedOnSize).scrollIndicators(.hidden)
+            main("Done","close-profile"){s.sheet=nil}
+                .padding(.horizontal,18).padding(.top,12).padding(.bottom,14)
+        }.presentationDetents([.height(466),.large])
     }
     private var chatActions:some View {
         VStack(spacing:0) {
@@ -374,7 +454,7 @@ struct RBRoot: View {
                         }
                     }.font(.subheadline).foregroundStyle(.secondary)
                         .accessibilityElement(children:.combine)
-                        .padding(.top,7).padding(.bottom,16)
+                        .padding(.top,16).padding(.bottom,26)
                     if !profileFields.isEmpty {profileChange}
                     if !removedFolders.isEmpty || !archivedPeers.isEmpty { chatActions.padding(.top,22) }
                     if !newGroups.isEmpty || !s.comparison.outgoing.isEmpty { otherActions.padding(.top,22) }

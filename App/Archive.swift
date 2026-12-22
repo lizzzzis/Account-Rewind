@@ -143,7 +143,7 @@ struct RBAccount {
             for item in outgoing { recipientCopies[item.messageID] = item }
         }
         profile.name = "Iris FreeMoney"
-        profile.photo = "devil"
+        profile.photo = "FreeMoney"
         profile.folders = ["Work"]
         profile.archived = [2,3,4,5,10,11]
         changedByLogin = [.identity, .bio, .number, .folders, .archive]
